@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDULINKERS — Student &amp; Company Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-page">
+  <!-- View 1: Login & Create Account -->
+  <div id="login-view" class="login-main">
+    <section class="login-shell" aria-label="Sign In and Create Account">
+      <!-- Left Column: Brand & Quick Demo Sign-In -->
+      <div class="login-brand-panel">
+        <div>
+          <div class="login-logo-row">
+            <div class="login-logo-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div>
+              <div class="login-logo-title">EDULINKERS</div>
+              <div class="login-logo-sub">Student &amp; Company Portal</div>
+            </div>
+          </div>
+
+          <h1>Connect Students, Colleges &amp; Companies.</h1>
+          <p class="login-brand-lead">
+            Sign in to match your skills with internships, projects, and company opportunities.
+          </p>
+        </div>
+
+        <div class="login-quick-box">
+          <h2>Quick Demo Sign-In</h2>
+          <div class="quick-role-list">
+            <button type="button" class="quick-role-btn" data-quick-role="u-stu-1">
+              <div>
+                <strong>Student · Kabilan .E</strong>
+                <span>Skill match, apply &amp; track status</span>
+              </div>
+              <span class="role-badge student">Student</span>
+            </button>
+            <button type="button" class="quick-role-btn" data-quick-role="u-comp-1">
+              <div>
+                <strong>Company · Zoho Campus Labs</strong>
+                <span>Post roles &amp; review applicants</span>
+              </div>
+              <span class="role-badge company">Company</span>
+            </button>
+            <button type="button" class="quick-role-btn" data-quick-role="u-fac-1">
+              <div>
+                <strong>Faculty · Dr. Meenakshi</strong>
+                <span>Endorse &amp; monitor activity</span>
+              </div>
+              <span class="role-badge faculty">Faculty</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sign In / Create Account Form -->
+      <div class="login-form-panel">
+        <div class="login-header">
+          <h1 id="login-heading">Sign In</h1>
+          <p id="login-subheading">Enter your email and password to continue.</p>
+        </div>
+
+        <div class="login-card-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-auth-mode="login">
+            Sign In
+          </button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="register">
+            Create Account
+          </button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div id="register-only-fields" hidden>
+            <div class="form-group">
+              <span class="form-label">Account Type</span>
+              <div class="role-pills" id="auth-role-pills">
+                <button type="button" class="role-pill active" data-role="student">Student</button>
+                <button type="button" class="role-pill" data-role="company">Company</button>
+                <button type="button" class="role-pill" data-role="faculty">Faculty</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" id="auth-name-label" for="auth-name">Full Name</label>
+              <input type="text" id="auth-name" class="form-input" placeholder="Enter your name" />
+            </div>
+
+            <div class="form-group" id="auth-skills-group">
+              <label class="form-label" for="auth-skills">Your Skills</label>
+              <input type="text" id="auth-skills" class="form-input" placeholder="e.g., HTML, CSS, JavaScript, Python" />
+              <div class="suggested-skills" id="auth-skill-picks">
+                <button type="button" class="suggest-btn" data-auth-skill="HTML">+ HTML</button>
+                <button type="button" class="suggest-btn" data-auth-skill="CSS">+ CSS</button>
+                <button type="button" class="suggest-btn" data-auth-skill="JavaScript">+ JavaScript</button>
+                <button type="button" class="suggest-btn" data-auth-skill="Python">+ Python</button>
+                <button type="button" class="suggest-btn" data-auth-skill="Flask">+ Flask</button>
+                <button type="button" class="suggest-btn" data-auth-skill="MySQL">+ MySQL</button>
+                <button type="button" class="suggest-btn" data-auth-skill="React">+ React</button>
+                <button type="button" class="suggest-btn" data-auth-skill="Git">+ Git</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="auth-email">Email / Gmail</label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+              <input type="email" id="auth-email" class="form-input" placeholder="yourname@gmail.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="auth-password">Password</label>
+            <div class="password-wrap input-icon-wrap">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input type="password" id="auth-password" class="form-input" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="password-toggle" id="btn-toggle-pass">Show</button>
+            </div>
+            <div id="password-strength-box" class="password-strength-box" hidden>
+              <div class="strength-bar-row">
+                <div class="strength-track">
+                  <div class="strength-fill" id="strength-fill"></div>
+                </div>
+                <span class="strength-label" id="strength-label">Too weak</span>
+              </div>
+              <ul class="strength-rules" id="strength-rules">
+                <li data-rule="length">8+ chars</li>
+                <li data-rule="upper">Uppercase (A-Z)</li>
+                <li data-rule="lower">Lowercase (a-z)</li>
+                <li data-rule="number">Number (0-9)</li>
+                <li data-rule="special">Symbol (@#$!)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-error" id="auth-error" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">
+            Sign In
+          </button>
+
+          <div class="auth-demo-hint" id="auth-demo-hint">
+            <span>Demo: <code id="auth-demo-creds">kabilan@student.edu / Edu@2026</code></span>
+            <button type="button" class="btn-link" id="btn-fill-demo">Fill</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- View 2: Portal Workspace -->
+  <div id="portal-view" class="portal-shell" hidden>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand" id="brand-home">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-text">
+            <span class="brand-name">EDULINKERS</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Workspace Navigation"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </header>
+
+    <main id="app-root" class="app-root"></main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>EDULINKERS · Student &amp; Company Portal</span>
+        <button type="button" class="btn-link" id="btn-reset-demo">Reset Data</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Opportunity Detail & Application Modal -->
+  <div id="opportunity-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="opp-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div id="opp-modal-header-meta"></div>
+        <button type="button" class="icon-btn" data-close-modal="opportunity-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="opp-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Company Post / Edit Opportunity Modal -->
+  <div id="post-opp-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="post-opp-title">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="post-opp-title">Post Opportunity</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="post-opp-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="post-opp-form" novalidate>
+          <input type="hidden" id="opp-edit-id" value="" />
+
+          <div class="form-group">
+            <label class="form-label" for="opp-title">Opportunity Title *</label>
+            <input type="text" id="opp-title" class="form-input" placeholder="e.g., Full-Stack Web Developer Intern" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="opp-type">Type *</label>
+              <select id="opp-type" class="form-input">
+                <option value="Internship">Internship</option>
+                <option value="Project">Project</option>
+                <option value="Job">Job</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="opp-status">Listing Status *</label>
+              <select id="opp-status" class="form-input">
+                <option value="active">Active (Open)</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="opp-location">Location *</label>
+              <input type="text" id="opp-location" class="form-input" placeholder="e.g., Chennai / Remote" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="opp-compensation">Stipend / Compensation</label>
+              <input type="text" id="opp-compensation" class="form-input" placeholder="e.g., ₹20,000 / month" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="opp-deadline">Application Deadline *</label>
+              <input type="date" id="opp-deadline" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="opp-skills">Required Skills (comma-separated) *</label>
+              <input type="text" id="opp-skills" class="form-input" placeholder="e.g., HTML, CSS, JavaScript, Python" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="opp-description">Description &amp; Scope *</label>
+            <textarea id="opp-description" class="form-input" rows="3" placeholder="Describe project deliverables, role expectations, and mentorship..." required></textarea>
+          </div>
+
+          <div class="form-error" id="post-opp-error" hidden></div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="post-opp-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="post-opp-submit">Publish Opportunity</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Slide-Over Drawer -->
+  <div id="notif-drawer" class="drawer-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Notifications">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <div>
+          <h3>Notifications</h3>
+          <span class="text-xs text-muted" id="notif-subtitle">All caught up</span>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" class="btn-link" id="btn-mark-all-read">Mark all read</button>
+          <button type="button" class="icon-btn" id="btn-close-notif" aria-label="Close notifications">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="notif-list"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="matching.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
